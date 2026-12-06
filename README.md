@@ -53,6 +53,18 @@ python src/gen_numbers.py
 cd report && xelatex report.tex && xelatex report.tex
 ```
 
+## 结果摘要
+
+| 方案 | mAP@0.5 | mAP@0.5:0.95 | AP(drone) | AP(bird) |
+|---|---|---|---|---|
+| YOLOv8n @640（30 epoch） | 0.646 | 0.366 | 0.705 | 0.587 |
+| YOLOv8s @640（30 epoch） | 0.579 | 0.319 | 0.720 | 0.438 |
+| + 第二级裁剪分类器（级联） | 0.648（自研口径 +0.022） | — | 0.713 | 0.584 |
+
+- 工作点 conf=0.25：P 0.712 / R 0.661 / F1 0.686 / 每图虚警 0.283。
+- 小目标（<32² px）召回仅 0.440，大目标 0.942 —— 主要瓶颈是漏检而非虚警。
+- 时序投票模块因数据中缺少连续视频，只在 2 个伪序列（16 幅）上验证，召回损失过大，作为负结果如实报告。
+
 ## 引用与原创声明
 
 - 检测框架：[Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics)（AGPL-3.0）。本项目在其基础上完成了数据转换、

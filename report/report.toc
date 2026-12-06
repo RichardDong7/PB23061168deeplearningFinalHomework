@@ -22,10 +22,10 @@
 \contentsline {subsection}{\numberline {5.3}工作点与虚警}{8}{subsection.5.3}%
 \contentsline {subsection}{\numberline {5.4}小目标：真正的瓶颈}{8}{subsection.5.4}%
 \contentsline {subsection}{\numberline {5.5}级联分类器的增益}{9}{subsection.5.5}%
-\contentsline {subsection}{\numberline {5.6}时序一致性投票：一个未能验证的设计}{9}{subsection.5.6}%
-\contentsline {subsection}{\numberline {5.7}速度与部署开销}{10}{subsection.5.7}%
+\contentsline {subsection}{\numberline {5.6}时序一致性投票：一个未能验证的设计}{10}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}速度与部署开销}{11}{subsection.5.7}%
 \contentsline {section}{\numberline {6}推理演示}{11}{section.6}%
-\contentsline {section}{\numberline {7}创新点}{11}{section.7}%
-\contentsline {section}{\numberline {8}总结与不足}{11}{section.8}%
-\contentsline {section}{\numberline {A}代码结构与复现说明}{12}{appendix.A}%
+\contentsline {section}{\numberline {7}创新点}{12}{section.7}%
+\contentsline {section}{\numberline {8}总结与不足}{12}{section.8}%
+\contentsline {section}{\numberline {A}代码结构与复现说明}{13}{appendix.A}%
 \contentsline {section}{\numberline {B}引用与原创声明}{13}{appendix.B}%

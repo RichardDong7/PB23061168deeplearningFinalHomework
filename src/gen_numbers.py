@@ -86,7 +86,7 @@ def fill(tag, prefix, official_tag=None):
 
 
 fill("n_640_s0", "N")
-fill("s_640_s0", "S")
+fill("s_640_fin", "S")
 
 # 级联
 c = load("cascade_n_640_s0.json")
