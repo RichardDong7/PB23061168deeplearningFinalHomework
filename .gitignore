@@ -11,3 +11,10 @@ logs/
 *.zip
 __pycache__/
 *.pyc
+
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/t*.tex
+submit/*.pdf
