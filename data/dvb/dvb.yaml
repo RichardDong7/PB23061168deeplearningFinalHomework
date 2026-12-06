@@ -1,0 +1,6 @@
+path: D:\deeplearningFN\data\dvb
+train: images/train
+val: images/val
+test: images/test
+nc: 2
+names: ['drone', 'bird']

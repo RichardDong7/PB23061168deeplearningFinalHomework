@@ -1,0 +1,13 @@
+# 训练产物与数据（体积大，可用 src/download_data.py + src/prepare_data.py 复现）
+runs/
+data/raw_dvb/
+data/dvb/images/
+data/dvb/labels/
+data/athkot_yolo.zip
+weights/
+logs/
+.ultralytics/
+*.pt
+*.zip
+__pycache__/
+*.pyc
