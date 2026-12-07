@@ -13,7 +13,7 @@ def main():
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--name", default="exp")
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--patience", type=int, default=20)
     ap.add_argument("--lr0", type=float, default=0.01)
     args = ap.parse_args()
