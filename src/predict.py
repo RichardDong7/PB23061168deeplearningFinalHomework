@@ -1,10 +1,3 @@
-# -*- coding: utf-8 -*-
-"""推理入口：对图片/文件夹/视频跑检测，可选接入第二级分类器。
-
-示例:
-  python src/predict.py --weights runs/detect/n_640_s0/weights/best.pt --source demo.mp4 --out out.mp4
-  python src/predict.py --weights runs/detect/n_640_s0/weights/best.pt --source data/dvb/images/test --out runs/pred_images
-"""
 import argparse
 import os
 

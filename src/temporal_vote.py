@@ -1,10 +1,3 @@
-# -*- coding: utf-8 -*-
-"""时序一致性投票：利用近似重复帧组成“伪视频序列”，对孤立检测做抑制。
-
-动机：单帧检测器在天空/树影等纹理上会产生瞬时虚警；真实无人机/鸟在连续帧中
-位置连续，而虚警在帧间不一致。用 IoU 关联跨帧检测并按支持帧数投票，可在几乎
-不损失召回的前提下降低虚警率（干扰识别场景最关心误报）。
-"""
 import argparse
 import json
 import os
@@ -52,23 +45,19 @@ def build_sequences(files, th=6, min_len=3):
 
 
 def vote_sequences(seqs, preds, k=3, iou_thr=0.3):
-    """返回投票后的 {img: (boxes, cls, scores)}，以及被抑制的检测数。"""
     out = {}
     dropped = 0
     for seq in seqs:
-        # 以得分最高的帧为锚，建立 track
         frames = sorted(seq, key=lambda p: -len(preds[p][2]))
-        tracks = []  # each: dict(cls, boxes=[(img,box,score)])
+        tracks = []
         for img in frames:
             b, c, s = preds[img]
             used = set()
             for tb in tracks:
                 if not tb["frames"]:
                     continue
-                # 与 track 最近一帧的所有框比较
                 last_img = tb["frames"][-1][0]
                 lb = tb["frames"][-1][1]
-                # 与 track 最近一帧的框做匹配：IoU 足够且类别一致才关联
                 m = iou_matrix(b, lb[None, :])[:, 0]
                 cand = [i for i in np.argsort(-m) if i not in used and m[i] >= iou_thr and c[i] == tb["cls"]]
                 if cand:
@@ -105,7 +94,7 @@ def main():
     ap.add_argument("--split", default="test")
     ap.add_argument("--k", type=int, default=3)
     ap.add_argument("--iou", type=float, default=0.3)
-    ap.add_argument("--conf", type=float, default=0.25, help="工作点阈值，投票前后均在此阈值下比较")
+    ap.add_argument("--conf", type=float, default=0.25, help="阈值，投票前后均在此阈值下比较")
     args = ap.parse_args()
 
     allgt = load_gt(DATA)

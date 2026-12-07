@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-"""把测试集图像序列渲染成演示视频（数据集中无原始视频，故以图像序列合成）。"""
 import argparse
 import os
 

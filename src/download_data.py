@@ -1,8 +1,3 @@
-# -*- coding: utf-8 -*-
-"""下载公开数据集（HuggingFace 镜像）并解压到 data/raw_dvb/valid。
-
-国内网络无法直连 huggingface.co 时，走 hf-mirror.com 镜像。
-"""
 import concurrent.futures
 import json
 import os

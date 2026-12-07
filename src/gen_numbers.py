@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-"""把 runs/eval/*.json 中的结果写成 numbers.tex 宏，供报告正文引用，避免手抄错误。"""
 import json
 import os
 
@@ -88,7 +86,6 @@ def fill(tag, prefix, official_tag=None):
 fill("n_640_s0", "N")
 fill("s_640_fin", "S")
 
-# 级联
 c = load("cascade_n_640_s0.json")
 if c:
     put("CascMapBase", f3(c["base"]["mAP50"]))
@@ -105,20 +102,17 @@ if c:
     d = (c["fused"]["mAP50"] or 0) - (c["base"]["mAP50"] or 0)
     put("CascDelta", f"{d:+.3f}")
     if d > 0.005:
-        concl = "结果为正增益，说明放大后的局部裁剪确实提供了检测头无法获得的细粒度信息，级联设计成立。"
+        concl = "结果为正增益。"
     elif d < -0.005:
-        concl = ("结果为负增益。原因在于两级误差叠加：第一级框偏移后，第二级看到的是被裁坏的目标；"
-                 "同时鸟类训练样本仅 54 个，分类器对鸟类的判别能力有限。这说明在样本量不足时，"
-                 "级联不是“白送”的提升，而是一项需要数据支撑的设计。")
+        concl = ("结果为负增益。")
     else:
-        concl = ("两者差异在 ±0.005 以内，属于小样本下的波动范围。这说明在本数据条件下第二级判别未带来可测增益，"
-                 "检测头输出的类别已经足够；级联的价值需要更多鸟类样本或更高分辨率的裁剪才能体现。")
+        concl = ("两者差异在 ±0.005 以内。这说明在本数据条件下第二级判别未带来可测增益。")
     put("CascConclusion", concl)
 else:
     for k in ("CascMapBase", "CascMapFused", "CascBirdBase", "CascBirdFused", "CascAcc",
               "CascAccTest", "CascBirdAcc", "CascParam", "CascDelta"):
         put(k, "--")
-    put("CascConclusion", "（级联实验未完成）")
+    put("CascConclusion", "级联实验未完成")
 
 # 时序
 t = load("temporal_n_640_s0.json")
@@ -143,7 +137,6 @@ else:
               "TmpRawPrec", "TmpVotePrec"):
         put(k, "--")
 
-# 兜底：未生成的宏一律给出占位符，保证 LaTeX 可编译
 for k in ("NMap", "NMapFull", "NApDrone", "NApBird", "NFppi", "NParam", "NMs",
           "NFullMap", "NSpeedInfer", "NSpeedAll", "NPrecOp", "NRecOp", "NFoneOp",
           "NFppiOp", "NSmallRecall", "NLargeRecall", "NBestFone",

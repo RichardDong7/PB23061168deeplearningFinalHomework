@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-"""在指定划分上评测检测器，输出指标 JSON + 预测结果（供级联/时序实验复用）。"""
 import argparse
 import json
 import os
@@ -31,7 +29,7 @@ def main():
         for k, v in load_gt(DATA).items()
         if f"{os.sep}images{os.sep}{args.split}{os.sep}" in k
     }
-    # 预热
+
     first = next(iter(gts))
     model.predict(first, imgsz=args.imgsz, device=0, verbose=False)
     t0 = time.time()
@@ -39,7 +37,7 @@ def main():
     dt = (time.time() - t0) / max(len(gts), 1)
 
     metrics, curves, per_image = evaluate(preds, gts, NAMES)
-    # 部署工作点：置信度阈值 0.25 下的 P/R/F1 与虚警率（AP 用全部低阈值预测计算）
+
     op = 0.25
     preds_op = {
         k: (v[0][v[2] >= op], v[1][v[2] >= op], v[2][v[2] >= op]) for k, v in preds.items()

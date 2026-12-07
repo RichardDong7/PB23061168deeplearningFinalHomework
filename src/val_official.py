@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
-"""用 Ultralytics 官方验证器在测试集上评测，输出 mAP@0.5 / mAP@0.5:0.95 等，
-以保证报告中的主指标与社区口径一致（自研评测脚本只用于消融对比）。"""
 import argparse
 import json
 import os

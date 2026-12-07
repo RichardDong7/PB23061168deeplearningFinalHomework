@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-"""YOLOv8 检测器训练入口（无人机/鸟类二分类检测）。"""
 import argparse
 import os
 

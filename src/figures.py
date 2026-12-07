@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-"""生成实验报告所需的全部图表（中文字体风险规避：图内文字用英文，正文用中文说明）。"""
 import argparse
 import json
 import os
@@ -155,7 +153,6 @@ def fig_examples(tag, split="test", n=6, conf=0.25):
 
 
 def fig_failures(tag, split="test", n=6, conf=0.25):
-    """高置信虚警 / 漏检样例"""
     gts = load_gt(DATA)
     gts = {k: v for k, v in gts.items() if f"{os.sep}images{os.sep}{split}{os.sep}" in k}
     preds = json.load(open(os.path.join(ROOT, "runs", "eval", f"{tag}_preds.json"), encoding="utf-8"))

@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-"""统一的检测评测工具：自己实现 AP@0.5 / FPPI / P-R，便于在级联与时序投票后重用同一套指标。"""
 import json
 import os
 
@@ -7,7 +5,6 @@ import numpy as np
 
 
 def load_gt(root):
-    """读取 YOLO 格式标签: {img_path: (boxes_xyxy_abs, labels)}"""
     out = {}
     for split in ("train", "val", "test"):
         img_dir = os.path.join(root, "images", split)
@@ -57,7 +54,6 @@ def iou_matrix(a, b):
 
 
 def match_image(pred_b, pred_c, pred_s, gt_b, gt_c, iou_thr=0.5):
-    """返回 [(score, cls, is_tp, area)]，以及匹配上的 GT 索引集合。同类别、IoU>=thr、一对一贪心。"""
     order = np.argsort(-pred_s)
     matched_gt = set()
     recs = []
@@ -80,7 +76,6 @@ def match_image(pred_b, pred_c, pred_s, gt_b, gt_c, iou_thr=0.5):
 
 
 def average_precision(rec, prec):
-    """全点插值 AP。"""
     mrec = np.concatenate([[0.0], rec, [1.0]])
     mpre = np.concatenate([[0.0], prec, [0.0]])
     for i in range(len(mpre) - 2, -1, -1):
@@ -90,7 +85,6 @@ def average_precision(rec, prec):
 
 
 def evaluate(preds, gts, names, iou_thr=0.5):
-    """preds: {img_path: (boxes, cls, scores)}; gts: {img_path: (boxes, labels)}"""
     n_cls = len(names)
     tp = {c: [] for c in range(n_cls)}
     npos = {c: 0 for c in range(n_cls)}
@@ -152,7 +146,6 @@ def evaluate(preds, gts, names, iou_thr=0.5):
 
 
 def best_f1_point(pr_curves, aps):
-    """在合并的 P-R 曲线上取 F1 最大点（近似）。"""
     rec = np.concatenate([v[0] for v in pr_curves.values()])
     pre = np.concatenate([v[1] for v in pr_curves.values()])
     f1 = 2 * pre * rec / np.maximum(pre + rec, 1e-9)

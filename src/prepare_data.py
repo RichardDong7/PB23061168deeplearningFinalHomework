@@ -1,12 +1,3 @@
-# -*- coding: utf-8 -*-
-"""COCO -> YOLO 转换 + 近似重复分组划分。
-
-数据集: matisdsp/drone-bird-detection-dataset (HuggingFace, MIT/见原页面)
-  799 张真实图像, COCO 标注, 类别: 0=drone, 1=bird
-
-划分策略: 先按 dHash 近似重复把同源帧聚成 group, 再以 group 为单位划分,
-避免相邻帧/同一视频帧同时出现在训练集与验证集造成的指标虚高。
-"""
 import json
 import os
 import random
@@ -56,7 +47,6 @@ def main():
     for a in coco["annotations"]:
         anns_by_img[a["image_id"]].append(a)
 
-    # ---------- 1. 近似重复分组 (union-find) ----------
     hashes = [dhash(os.path.join(RAW, f)) for f in files]
     parent = list(range(len(files)))
 
@@ -71,7 +61,7 @@ def main():
         if ra != rb:
             parent[rb] = ra
 
-    TH = 6  # Hamming 距离阈值
+    TH = 6
     for i in range(len(files)):
         for j in range(i + 1, len(files)):
             if hamming(hashes[i], hashes[j]) <= TH:
@@ -81,20 +71,19 @@ def main():
         groups[find(i)].append(f)
     group_list = sorted(groups.values(), key=len, reverse=True)
 
-    # ---------- 2. 以 group 为单位划分 ----------
     target = {"train": 0.70, "val": 0.15, "test": 0.15}
     n = len(files)
     quota = {k: int(round(n * v)) for k, v in target.items()}
     cur = {k: 0 for k in quota}
     assign = {}
-    # 大组优先, 保证近似重复不会跨集合
+
     for g in group_list:
         split = max(quota, key=lambda k: (quota[k] - cur[k]) / quota[k])
         for f in g:
             assign[f] = split
         cur[split] += len(g)
 
-    # ---------- 3. 写 YOLO 标签并复制图像 ----------
+
     stat = {k: {"images": 0, "boxes": Counter(), "sizes": []} for k in quota}
     for f in files:
         split = assign[f]
@@ -119,7 +108,7 @@ def main():
             fp.write("\n".join(lines) + ("\n" if lines else ""))
         stat[split]["images"] += 1
 
-    # 全分辨率统计
+
     ws = [b[0] for s in stat.values() for b in s["sizes"]]
     hs = [b[1] for s in stat.values() for b in s["sizes"]]
     summary = {

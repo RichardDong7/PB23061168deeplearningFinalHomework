@@ -1,12 +1,3 @@
-# -*- coding: utf-8 -*-
-"""第二级：裁剪分类器（无人机 vs 鸟），并与第一级检测结果做分数融合。
-
-用法:
-  python src/cascade.py --det runs/detect/n_640_s0/weights/best.pt --tag n_640_s0 --imgsz 640
-产出:
-  runs/eval/cascade_<tag>.json     级联前后指标对比
-  runs/cascade/<tag>_cls.pt        分类器权重
-"""
 import argparse
 import json
 import os
@@ -21,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "dvb")
 NAMES = ["drone", "bird"]
 SIZE = 128
-PAD = 0.25  # 裁剪时在框外扩展的比例，保留上下文
+PAD = 0.25
 
 
 def crop_box(im, box, pad=PAD):
@@ -98,8 +89,6 @@ def train_cls(xtr, ytr, xva, yva, epochs=18, tag="cls"):
 
         def __getitem__(self, i):
             return self.tf(Image.fromarray(self.x[i])), int(self.y[i])
-
-    # 类别加权，缓解 drone:bird ≈ 10:1 的不平衡
     cnt = np.bincount(ytr, minlength=2).astype(np.float64)
     w = torch.tensor((cnt.sum() / (2 * np.maximum(cnt, 1))), dtype=torch.float32, device=dev)
     crit = nn.CrossEntropyLoss(weight=w)
@@ -188,7 +177,6 @@ def main():
     va = {k: v for k, v in allgt.items() if f"{os.sep}images{os.sep}val{os.sep}" in k}
     te = {k: v for k, v in allgt.items() if f"{os.sep}images{os.sep}test{os.sep}" in k}
 
-    # 训练集做两份抖动，缓解鸟类样本过少
     x1, y1_ = build_crops(tr, jitter=0.0, seed=0)
     x2, y2_ = build_crops(tr, jitter=0.08, seed=1)
     xtr = np.concatenate([x1, x2])
@@ -198,7 +186,6 @@ def main():
 
     model, hist, val_acc = train_cls(xtr, ytr, xva, yva, epochs=args.epochs, tag=args.tag)
 
-    # GT 裁剪上的分类上限（仅评估分类器本身）
     xte, yte = build_crops(te)
     import torch
 
@@ -221,7 +208,6 @@ def main():
     cls_acc_gt = float((preds == yte).mean())
     bird_acc = float((preds[yte == 1] == 1).mean()) if (yte == 1).any() else None
 
-    # ---------- 级联推理 ----------
     det = YOLO(args.det)
     base_preds = predict_all(det, te, imgsz=args.imgsz, conf=0.001, device=0)
     items, meta = [], []
