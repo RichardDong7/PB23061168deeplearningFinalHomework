@@ -1,26 +1,26 @@
 # 无人机与鸟类干扰识别
 
-《深度学习实践》大作业 · 基础题 1：鸟类与无人机干扰识别
+《深度学习实践》大作业基础题：鸟类与无人机干扰识别
 ## 目录
 
 ```
 deeplearningFN/
 ├── data/
 │   ├── raw_dvb/valid/          # 原始 COCO 数据
-│   └── dvb/                    # YOLO 格式 + 划分（images/ labels/ dvb.yaml stats.json）
+│   └── dvb/                    # YOLO 格式 + 划分
 ├── src/
 │   ├── prepare_data.py         # COCO→YOLO + dHash 分组划分
 │   ├── train_detector.py       # YOLOv8 迁移学习
-│   ├── evaluate.py             # 自研统一评测（AP@0.5 / FPPI / 小目标召回）
-│   ├── val_official.py         # Ultralytics 官方验证（mAP@0.5:0.95）
+│   ├── evaluate.py             # 自研统一评测
+│   ├── val_official.py         # Ultralytics 官方验证
 │   ├── cascade.py              # 第二级分类器 + 分数融合
 │   ├── temporal_vote.py        # 时序一致性投票
-│   ├── predict.py              # 推理入口（图片/文件夹/视频）
+│   ├── predict.py              # 推理入口
 │   ├── figures.py              # 生成报告图表
 │   └── gen_numbers.py          # 指标 → numbers.tex
 ├── runs/                       # 训练、评测输出
 ├── figures/                    # 报告图片
-└── report/report.tex           # 实验报告（xelatex 编译）
+└── report/report.pdf           # 实验报告
 ```
 
 ## 复现
