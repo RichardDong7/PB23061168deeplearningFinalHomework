@@ -37,5 +37,4 @@ python src/cascade.py --det runs/detect/n_640_s0/weights/best.pt --tag n_640_s0
 python src/temporal_vote.py --tag n_640_s0
 python src/figures.py --tag n_640_s0
 python src/gen_numbers.py
-cd report && xelatex report.tex && xelatex report.tex
 ```
