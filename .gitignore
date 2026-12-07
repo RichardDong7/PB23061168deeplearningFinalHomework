@@ -1,20 +1,14 @@
-# 训练产物与数据（体积大，可用 src/download_data.py + src/prepare_data.py 复现）
 runs/
-data/raw_dvb/
+logs/
+.ultralytics/
+__pycache__/
+*.pyc
 data/dvb/images/
 data/dvb/labels/
 data/athkot_yolo.zip
-weights/
-logs/
-.ultralytics/
-*.pt
-*.zip
-__pycache__/
-*.pyc
-
+weights/yolov8s.pt
 report/*.aux
 report/*.log
 report/*.out
 report/*.toc
-report/t*.tex
-submit/*.pdf
+report/*.synctex.gz
